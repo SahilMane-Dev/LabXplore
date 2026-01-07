@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Enquiry Received | LabXplore{% endblock %}
+
+{% block content %}
+<div class="lx-success-wrapper d-flex align-items-center justify-content-center">
+    <div class="col-lg-6 text-center">
+        <div class="lx-enquiry-success-icon mb-4">
+            <div class="lx-icon-pulse">
+                <i class="bi bi-file-earmark-check"></i>
+            </div>
+        </div>
+
+        <h2 class="fw-bold text-dark mb-3">Enquiry Submitted Successfully!</h2>
+        <p class="text-muted mb-5 lead">
+            Your request for a formal quotation has been logged in our system. 
+            A LabXplore technical representative will review your requirements and contact you shortly.
+        </p>
+
+        <div class="bg-light border rounded-4 p-4 mb-5 text-start">
+            <div class="d-flex align-items-start mb-3">
+                <i class="bi bi-info-circle-fill text-primary me-3 mt-1 fs-5"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">What happens next?</h6>
+                    <p class="small text-muted mb-0">Our team will verify stock availability and prepare a detailed quote including shipping and GST breakdown.</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-start">
+                <i class="bi bi-envelope-check-fill text-primary me-3 mt-1 fs-5"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Check your inbox</h6>
+                    <p class="small text-muted mb-0">A copy of your enquiry details has been sent to your email address for your records.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'product_list' %}" class="btn btn-dark btn-lg px-4 rounded-3">
+                <i class="bi bi-grid-3x3-gap me-2"></i> Browse More Machines
+            </a>
+            <a href="/" class="btn btn-outline-dark btn-lg px-4 rounded-3">
+                <i class="bi bi-house me-2"></i> Return Home
+            </a>
+        </div>
+
+        <div class="mt-5 pt-4 border-top">
+            <p class="small text-muted mb-0">Need urgent assistance? Mail us at: <strong>labexplore@gmail.com</strong></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

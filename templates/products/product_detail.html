@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | LabXplore{% endblock %}
+
+{% block content %}
+<div class="container-fluid lx-detail-wrapper">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'product_list' %}" class="text-decoration-none">Catalog</a></li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-md-6">
+            <div class="lx-detail-img-container">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/no-image.png' %}" class="img-fluid" alt="No Image">
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="lx-detail-header mb-4">
+                <span class="badge bg-primary mb-2">Certified Lab Equipment</span>
+                <h1 class="display-5 fw-bold text-dark">{{ product.name }}</h1>
+                <h3 class="lx-detail-price mt-3">₹{{ product.price }}</h3>
+            </div>
+
+            <div class="card lx-spec-card mb-4">
+                <div class="card-body">
+                    <h6 class="text-uppercase fw-bold text-muted small mb-3">Technical Summary</h6>
+                    <div class="row">
+                        <div class="col-4 fw-bold text-dark">Function:</div>
+                        <div class="col-8 text-secondary">{{ product.machine_function }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lx-description mb-5">
+                <h5 class="fw-bold">Overview</h5>
+                <p class="text-muted leading-relaxed">
+                    {{ product.description|linebreaks }}
+                </p>
+            </div>
+
+            <div class="lx-action-group p-4 rounded-4 bg-white border d-flex flex-wrap gap-3">
+                <a href="{% url 'add_to_cart' product.id %}" class="btn btn-dark btn-lg px-5 lx-btn-grow">
+                    <i class="bi bi-cart-plus me-2"></i> Add to Cart
+                </a>
+                
+                <a href="{% url 'enquiry_form' product.id %}" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="bi bi-envelope me-2"></i> Get Quote
+                </a>
+
+                <div class="w-100 mt-2">
+                    <a href="{% url 'product_list' %}" class="text-muted text-decoration-none small">
+                        <i class="bi bi-arrow-left"></i> Back to Inventory
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

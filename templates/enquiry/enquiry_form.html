@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Get Quote | {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="lx-enquiry-wrapper my-5">
+    <div class="row g-5">
+        
+        <div class="col-lg-5">
+            <div class="lx-enquiry-product-card p-4 rounded-4 bg-light border sticky-top" style="top: 100px;">
+                <h6 class="text-primary fw-bold text-uppercase mb-3">Enquiring For</h6>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="lx-enquiry-thumb me-3">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded">
+                        {% else %}
+                            <i class="bi bi-box fs-2 text-muted"></i>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-1">{{ product.name }}</h4>
+                        <span class="text-muted small">ID: #LAB-{{ product.id|add:"1000" }}</span>
+                    </div>
+                </div>
+                
+                <div class="lx-enquiry-features border-top pt-3">
+                    <p class="small mb-2 text-dark"><i class="bi bi-gear me-2 text-primary"></i> <strong>Function:</strong> {{ product.machine_function }}</p>
+                    <p class="small mb-0 text-muted"><i class="bi bi-info-circle me-2"></i> Technical specifications will be attached to the formal quote.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="lx-form-header">
+                <h2 class="fw-bold">Request a Formal Quote</h2>
+                <p class="text-muted">Fill out the details below, and our technical team will get back to you within 24 hours with pricing and shipping estimates.</p>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-muted">First Name</label>
+                            <input type="text" name="first_name" class="form-control lx-input" placeholder="Enter first name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-muted">Last Name</label>
+                            <input type="text" name="last_name" class="form-control lx-input" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-muted">Phone Number</label>
+                            <input type="text" name="phone" class="form-control lx-input" placeholder="+91 XXXX XXXX" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-muted">Email Address</label>
+                            <input type="email" name="email" class="form-control lx-input" placeholder="name@organization.com" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">Specific Requirements or Quantity</label>
+                        <textarea name="message" class="form-control lx-input" rows="5" placeholder="Please mention if you require bulk quantity, installation support, or specific customization..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3 w-100 rounded-3 shadow-sm">
+                        <i class="bi bi-send-fill me-2"></i> Submit Enquiry Request
+                    </button>
+                    
+                    <p class="text-center mt-3 small text-muted">
+                        <i class="bi bi-shield-lock me-1"></i> Your information is safe with our data protection policy.
+                    </p>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

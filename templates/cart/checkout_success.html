@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Placed | LabXplore{% endblock %}
+
+{% block content %}
+<div class="lx-success-container d-flex align-items-center justify-content-center">
+    <div class="col-md-7 text-center">
+        <div class="lx-success-icon-wrapper mb-4">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+
+        <h1 class="fw-bold text-dark mb-2">Order Confirmed!</h1>
+        <p class="text-muted mb-5 px-md-5">
+            Thank you for choosing <strong>LabXplore</strong>. Your request for scientific equipment has been received and is being processed by our laboratory logistics team.
+        </p>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-5 text-start">
+            <div class="card-body p-4">
+                <div class="row align-items-center">
+                    <div class="col-sm-8">
+                        <h6 class="text-uppercase text-muted small fw-bold mb-1">Status Update</h6>
+                        <p class="mb-0 fw-medium">An email confirmation has been sent to your registered address.</p>
+                    </div>
+                    <div class="col-sm-4 text-sm-end mt-3 mt-sm-0">
+                        <span class="badge bg-success-subtle text-success px-3 py-2">
+                            <i class="bi bi-clock-history me-1"></i> Processing
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'product_list' %}" class="btn btn-dark btn-lg px-4 rounded-3">
+                <i class="bi bi-bag-plus me-2"></i> Continue Shopping
+            </a>
+            <a href="/" class="btn btn-outline-secondary btn-lg px-4 rounded-3">
+                <i class="bi bi-house me-2"></i> Go to Home
+            </a>
+        </div>
+        
+        <p class="mt-5 text-muted small">
+            Project Note: This is a simulated checkout for the <strong>LabXplore</strong> portfolio project.
+        </p>
+    </div>
+</div>
+{% endblock %}
